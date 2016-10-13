@@ -1,5 +1,7 @@
 # OML Server configuration
 
-> Needed for the post processing
+### Needed for the post processing
+
 `apt-get install python-pip python-dev postgresql-server-dev-9.3`
+
 `pip install psycopg2`
