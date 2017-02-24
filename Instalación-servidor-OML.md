@@ -36,13 +36,13 @@ Configuramos la base de datos:
 Iniciamos la base de datos y creamos el usuario que usará OML2Server (test:test):
 
 `service postgresql start`
-su postgres sh -c "createdb omldb"
-su postgres sh -c "createuser --no-superuser --createdb --no-createrole test"
-su postgres sh -c "psql -c \"ALTER USER test WITH PASSWORD 'test';\" "	
+`su postgres sh -c "createdb omldb"`
+`su postgres sh -c "createuser --no-superuser --createdb --no-createrole test"`
+`su postgres sh -c "psql -c \"ALTER USER test WITH PASSWORD 'test';\" "`
 
 ### Instalación de NGINX + PHP-FPM
 
-apt install nginx php5-fpm php5-pgsql
+`apt install nginx php5-fpm php5-pgsql`
 
 Configuramos NGINX
 
@@ -89,11 +89,10 @@ server {
 }
 ```
 
-"root /usr/share/nginx/www" en esta ruta irán los archivos que sirvamos.
+Copiamos la API "api.php" y el fichero "status.php" a la raíz de nuestro servidor (/usr/share/nginx/www):
 
-Copiamos la API "api.php" y el fichero "status.php" a la raíz de nuestro servidor:
+`cd /usr/share/nginx/www`
+`wget https://raw.githubusercontent.com/beakman/docker-oml2/master/api.php`
+`wget https://raw.githubusercontent.com/beakman/docker-oml2/master/status.php`
 
-cd /usr/share/nginx/www
-wget https://raw.githubusercontent.com/beakman/docker-oml2/master/api.php
-wget https://raw.githubusercontent.com/beakman/docker-oml2/master/status.php
-
+Reiniciamos NGINX y los demás servicios.
