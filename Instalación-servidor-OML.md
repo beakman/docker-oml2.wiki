@@ -10,19 +10,27 @@ He usado la ultima versión estable de Debian (actualmente la 8.7.1)
 ### Instalación de la base de datos PostgreSQL
 
 `echo 'deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main' >> /etc/apt/sources.list.d/pgdg.list`
+
 `wget https://www.postgresql.org/media/keys/ACCC4CF8.asc`
+
 `apt-key add ACCC4CF8.asc`
+
 `apt-get update`
+
 `apt-get install -y postgresql-9.3`
 
 ### Instalación de OML2Server
 
 Añadimos el repositorio que se proporciona en la [página oficial de OML](https://mytestbed.net/projects/oml/wiki/Installation#Debian-FedoraCentOS)
 
-`echo 'deb http://download.opensuse.org/repositories/devel:/tools:/mytestbed:/stable/Debian_7.0/ /' >> /etc/apt/sources.list.d/oml2.list `
+`echo 'deb http://download.opensuse.org/repositories/devel:/tools:/mytestbed:/stable/Debian_7.0/ /' >> /etc/apt/sources.list.d/oml2.list`
+
 `wget http://download.opensuse.org/repositories/devel:tools:mytestbed:stable/Debian_7.0/Release.key`
+
 `apt-key add - < Release.key`
+
 `apt-get update`
+
 `apt-get install -y oml2 oml2-generator oml2-apps`
 
 Configuramos el servidor OML para usar el usuario 'test' con la contraseña 'test:
@@ -32,13 +40,17 @@ Configuramos el servidor OML para usar el usuario 'test' con la contraseña 'tes
 Configuramos la base de datos:
 
 `echo "host all all  0.0.0.0/0 md5" >> /etc/postgresql/9.3/main/pg_hba.conf`
+
 `echo "listen_addresses='*'" >> /etc/postgresql/9.3/main/postgresql.conf`
 
 Iniciamos la base de datos y creamos el usuario que usará OML2Server (test:test):
 
 `service postgresql start`
+
 `su postgres sh -c "createdb omldb"`
+
 `su postgres sh -c "createuser --no-superuser --createdb --no-createrole test"`
+
 `su postgres sh -c "psql -c \"ALTER USER test WITH PASSWORD 'test';\" "`
 
 ### Instalación de NGINX + PHP-FPM
@@ -93,7 +105,9 @@ server {
 Copiamos la API "api.php" y el fichero "status.php" a la raíz de nuestro servidor (/usr/share/nginx/www):
 
 `cd /usr/share/nginx/www`
+
 `wget https://raw.githubusercontent.com/beakman/docker-oml2/master/api.php`
+
 `wget https://raw.githubusercontent.com/beakman/docker-oml2/master/status.php`
 
 Reiniciamos NGINX y los demás servicios.
