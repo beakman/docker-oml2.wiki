@@ -3,6 +3,7 @@
 ## Instalación del SO y dependencias
 
 He usado la ultima versión estable de Debian (actualmente la 8.7.1)
+
 [debian-8.7.1-i386-CD-1.iso](http://cdimage.debian.org/debian-cd/current/i386/iso-cd/debian-8.7.1-i386-CD-1.iso)
 
 
