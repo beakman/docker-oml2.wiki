@@ -111,3 +111,21 @@ Copiamos la API "api.php" y el fichero "status.php" a la raíz de nuestro servid
 `wget https://raw.githubusercontent.com/beakman/docker-oml2/master/status.php`
 
 Reiniciamos NGINX y los demás servicios.
+
+Importante:
+
+Editamos el fichero '/usr/share/nginx/www/api.php' con las credenciales de acceso a PostgreSQL
+
+```
+// For PostgreSQL 9 use:
+
+$api = new PHP_CRUD_API(array(
+	'dbengine'=>'PostgreSQL',
+	'hostname'=>'localhost',
+	'username'=>'test',
+	'password'=>'test',
+	'database'=>'',
+	'charset'=>'UTF8'
+));
+$api->executeCommand();
+```
