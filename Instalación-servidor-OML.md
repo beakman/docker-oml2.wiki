@@ -112,7 +112,7 @@ Copiamos la API "api.php" y el fichero "status.php" a la raíz de nuestro servid
 
 Reiniciamos NGINX y los demás servicios.
 
-Importante:
+**Importante:**
 
 Editamos el fichero '/usr/share/nginx/www/api.php' con las credenciales de acceso a PostgreSQL
 
