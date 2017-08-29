@@ -129,3 +129,7 @@ $api = new PHP_CRUD_API(array(
 ));
 $api->executeCommand();
 ```
+
+## Inicialización
+
+`oml2-server --backend postgresql --pg-host=localhost --pg-port=5432 --pg-user=oml --pg-pass=tester --oml-domain pfc --oml-id euler`
